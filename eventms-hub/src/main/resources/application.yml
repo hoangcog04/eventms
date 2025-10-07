@@ -2,7 +2,7 @@ spring:
   application:
     name: eventms-hub
   profiles:
-    active: dev
+    active: ${SPRING_PROFILES_ACTIVE:local}
   mvc:
     pathmatch:
       matching-strategy: ant_path_matcher

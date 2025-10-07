@@ -1,4 +1,6 @@
 docs/docker/docker-data/
+docker-data/
+.env.prod
 
 target/
 !.mvn/wrapper/maven-wrapper.jar

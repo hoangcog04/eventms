@@ -1,0 +1,47 @@
+services:
+  eventms-organizer:
+    image: hoangtran337/eventms-organizer:2.0-SNAPSHOT
+    container_name: eventms-organizer
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env.prod
+    volumes:
+      - ./docker-data/app/eventms-organizer/logs:/var/logs
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+    depends_on:
+      - mysql
+#  eventms-hub:
+#    build:
+#      context: .
+#      dockerfile: eventms-hub/eventms-hub.Dockerfile
+#    image: eventms-hub:2.0-SNAPSHOT
+#    container_name: eventms-hub
+#    ports:
+#      - "8085:8085"
+#    volumes:
+#      - ./docker-data/app/eventms-hub/logs:/var/logs
+#    environment:
+#      - SPRING_PROFILES_ACTIVE=dev
+#    depends_on:
+#      - mysql
+#      - rabbitmq
+#  mysql:
+#    image: mysql:8
+#    container_name: mysql
+#    restart: always
+#    volumes:
+#      - ./docs/sql/eventms.sql:/docker-entrypoint-initdb.d/eventms.sql:ro
+#      - ./docker-data/env/mysql/data:/var/lib/mysql
+#      - ./docker-data/env/mysql/log:/var/log/mysql
+#    environment:
+#      MYSQL_ROOT_PASSWORD: root
+#      MYSQL_DATABASE: eventms
+#  rabbitmq:
+#    image: rabbitmq:3-management
+#    container_name: rabbitmq
+#    volumes:
+#      - ./docker-data/env/rabbitmq/data:/var/lib/rabbitmq
+#    ports:
+#      - '15672:15672'

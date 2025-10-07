@@ -1,12 +1,12 @@
-version: '3.7'
-
 services:
   mysql:
     image: mysql:8
     container_name: mysql
     restart: always
+    ports:
+      - '3307:3306'
     volumes:
-      - ../sql/eventms.sql:/docker-entrypoint-initdb.d/eventms.sql:ro
+      - ./docs/sql/eventms.sql:/docker-entrypoint-initdb.d/eventms.sql:ro
       - ./docker-data/env/mysql/data:/var/lib/mysql
       - ./docker-data/env/mysql/log:/var/log/mysql
     environment:

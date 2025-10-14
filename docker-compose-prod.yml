@@ -10,8 +10,8 @@ services:
       - ./docker-data/app/eventms-organizer/logs:/var/logs
     environment:
       - SPRING_PROFILES_ACTIVE=prod
-    depends_on:
-      - mysql
+#    depends_on:
+#      - mysql
 #  eventms-hub:
 #    build:
 #      context: .

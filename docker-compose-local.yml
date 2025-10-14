@@ -5,18 +5,20 @@ services:
     restart: always
     ports:
       - '3307:3306'
-    volumes:
-      - ./docs/sql/eventms.sql:/docker-entrypoint-initdb.d/eventms.sql:ro
-      - ./docker-data/env/mysql/data:/var/lib/mysql
-      - ./docker-data/env/mysql/log:/var/log/mysql
+    #    volumes:
+    #      - ./docs/sql/eventms.sql:/docker-entrypoint-initdb.d/eventms.sql:ro
+    #      - ./docker-data/env/mysql/data:/var/lib/mysql
+    #      - ./docker-data/env/mysql/log:/var/log/mysql
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: eventms
-  rabbitmq:
-    image: rabbitmq:3-management
-    container_name: rabbitmq
-    volumes:
-      - ./docker-data/env/rabbitmq/data:/var/lib/rabbitmq
-    ports:
-      - '5672:5672'
-      - '15672:15672'
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+#  rabbitmq:
+#    image: rabbitmq:3-management
+#    container_name: rabbitmq
+#    volumes:
+#      - ./docker-data/env/rabbitmq/data:/var/lib/rabbitmq
+#    ports:
+#      - '5672:5672'
+#      - '15672:15672'

@@ -14,3 +14,8 @@ spring:
     username: user
     password: password
     driver-class-name: com.mysql.cj.jdbc.Driver
+  flyway:
+    enabled: true
+    locations: classpath:dev/db/migration
+    baseline-on-migrate: true
+    validateMigrationNaming: false

@@ -7,3 +7,8 @@ spring:
     username: ${DB_USER}
     password: ${DB_PASS}
     driver-class-name: com.mysql.cj.jdbc.Driver
+  flyway:
+    enabled: true
+    locations: classpath:prod/db/migration
+    baseline-on-migrate: true
+    clean-disabled: true
